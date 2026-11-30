@@ -68,6 +68,69 @@ cd cad/v2.1
 MODELS_DIR=/path/to/cad/models python3 gen_enclosure.py > batch.json
 ```
 
+## How it was made
+
+The whole design was created with **SolidCraft** driven by an AI assistant (Claude Code) through
+SolidCraft's **MCP server**. The assistant:
+
+- wrote and ran the generator scripts in this repo
+- placed the vendor STEP models
+- checked every change against them for interference and clearance
+- exported the STL and STEP files
+
+The user directed the design and reviewed it in the SolidCraft window.
+
+### Starting SolidCraft with the MCP server
+
+1. **Start SolidCraft with its control port open.** The MCP server connects to the running app
+   through this port, and you watch the model being built in the app window:
+
+   ```
+   solidcraft --control 7878
+   ```
+
+2. **Register the MCP server with your MCP client.** The server is the `mcp` subcommand of the
+   SolidCraft CLI, pointed at that port:
+
+   ```
+   solidcraft-cli mcp --connect 127.0.0.1:7878
+   ```
+
+   For Claude Code:
+
+   ```
+   claude mcp add solidcraft -- solidcraft-cli mcp --connect 127.0.0.1:7878
+   ```
+
+   With the Linux AppImage, call the AppImage itself and set these environment variables, so the
+   AppImage doesn't depend on a FUSE mount that changes path on every start:
+
+   ```json
+   "solidcraft": {
+     "type": "stdio",
+     "command": "/path/to/SolidCraft.AppImage",
+     "args": ["mcp", "--connect", "127.0.0.1:7878"],
+     "env": { "APPIMAGE_EXTRACT_AND_RUN": "1", "SOLIDCRAFT_APPIMAGE_CLI": "1" }
+   }
+   ```
+
+3. **Reconnect the MCP server** in your client (in Claude Code, `/mcp` → *Reconnect*).
+
+The MCP server can only read and write files in its own temporary folder, SolidCraft's recovery
+folder, and the folders of designs opened or saved in the session. Add a project folder with
+`--allow-path DIR`, or copy the reference models and generated batches into the temporary folder,
+which is what was done here.
+
+### Running a generator
+
+```
+cd cad/v2.1
+MODELS_DIR=/folder/the/mcp/server/may/read python3 gen_enclosure.py > batch.json
+```
+
+Then ask the assistant to run `batch.json` with the SolidCraft `batch` tool. Run the probe scripts
+the same way to repeat the clearance checks.
+
 ## Credits
 
 - SEN5x STEP model and mechanical design-in example: Sensirion AG.
