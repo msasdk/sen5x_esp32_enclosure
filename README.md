@@ -1,10 +1,8 @@
 # SEN5x + ESP32 desk enclosure
 
-![v3 enclosure, front: sensor inlet and hex fan grille](res/v3._1.png)
-
-| Back: USB port and halftone hex vents | Inside: ESP32 DevKit V1 and SEN5x |
-|---|---|
-| ![v3 back](res/v3._2.png) | ![v3 inside](res/v3._3.png) |
+| Front: sensor inlet, fan grille, side vents | Back: USB port and hex vents | Inside: SEN5x and ESP32 DevKit V1 |
+|---|---|---|
+| ![v3.1 front](res/v3.1_front.png) | ![v3.1 back](res/v3.1_back.png) | ![v3.1 inside](res/v3.1_inside.png) |
 
 A 3D-printable desk enclosure for a **Sensirion SEN5x** environmental sensor (SEN50/54/55) and an
 **ESP32 DevKit V1** (DOIT, 30-pin), with a sliding lid and no screws.
@@ -28,19 +26,20 @@ A 3D-printable desk enclosure for a **Sensirion SEN5x** environmental sensor (SE
   hooks at the USB end and snap arms with 45° lead-ins at the antenna end.
 - **Sliding lid.** The lid slides out to the back on 45° dovetail rails and clicks shut on a small
   catch near the front.
-- **Back vents.** The back (USB) face has a halftone field of hexagonal vents. The holes shrink from
-  the centre outwards, and every hole has a 60° roof, so it prints without supports.
+- **Vents.** The back (USB) face and both short sides have halftone fields of hexagonal vents. The
+  holes shrink from the centre outwards, and every hole has a 60° roof, so it prints without
+  supports.
 - **Shape.** The outside corners are 12 mm curvature-continuous (G2) rounds, the top and bottom edges
   are 2.5 mm rounds, and the inside corners are rounded to match.
 
-v3 measures **109.8 × 73.1 × 28.5 mm** (W × D × H, lying flat).
+v3.1 measures **109.8 × 73.1 × 28.5 mm** (W × D × H, lying flat).
 
 ## Printing
 
 | Part | Orientation | Supports |
 |---|---|---|
-| `enclosure_v3_shell.stl` | desk face (bottom) on the bed | none |
-| `enclosure_v3_lid.stl` | underside on the bed; drop it to the bed in the slicer | none |
+| `enclosure_v3.1_shell.stl` | desk face (bottom) on the bed | none |
+| `enclosure_v3.1_lid.stl` | underside on the bed; drop it to the bed in the slicer | none |
 
 - **Material:** PETG or matte PLA.
 - **Layers and walls:** 0.16 mm layers, 4 walls, 20 % gyroid infill.
@@ -53,7 +52,8 @@ v3 measures **109.8 × 73.1 × 28.5 mm** (W × D × H, lying flat).
 
 ```
 cad/
-  v3/      current version: ESP32 DevKit V1, back vents. STLs, assembly STEP, SolidCraft design (.sc), generator scripts
+  v3.1/    current version: as v3, plus hex vents on both short sides. STLs, assembly STEP, SolidCraft design (.sc), generator scripts
+  v3/      ESP32 DevKit V1, back vents only
   v2.1/    previous version for the ESP32-DevKitC V4
   v2/      previous version (sensor ports at the front, single divider wall)
   v1/      first version (sensor ports at the back, double divider wall)
@@ -71,7 +71,7 @@ batches that check the shell and lid against the real models and clearance envel
 - **`probe_seat.py`:** each feature of the sensor seat.
 
 ```
-cd cad/v3
+cd cad/v3.1
 MODELS_DIR=/path/to/cad/models python3 gen_enclosure.py > batch.json
 ```
 
@@ -131,7 +131,7 @@ which is what was done here.
 ### Running a generator
 
 ```
-cd cad/v3
+cd cad/v3.1
 MODELS_DIR=/folder/the/mcp/server/may/read python3 gen_enclosure.py > batch.json
 ```
 
