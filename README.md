@@ -1,6 +1,10 @@
 # SEN5x + ESP32 desk enclosure
 
-![v2.1 enclosure](res/v2.1.png)
+![v3 enclosure, front: sensor inlet and hex fan grille](res/v3._1.png)
+
+| Back: USB port and halftone hex vents | Inside: ESP32 DevKit V1 and SEN5x |
+|---|---|
+| ![v3 back](res/v3._2.png) | ![v3 inside](res/v3._3.png) |
 
 A 3D-printable desk enclosure for a **Sensirion SEN5x** environmental sensor (SEN50/54/55) and an
 **ESP32 DevKit V1** (DOIT, 30-pin), with a sliding lid and no screws.
